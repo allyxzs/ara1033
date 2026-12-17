@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versions
+        run: |
+          rustc --version
+          cargo --version
+      - name: Tests (100% offline)
+        run: cargo test
+      - name: Demo, main command and chart byte-for-byte
+        run: |
+          cargo build --release
+          chmod +x bin/ara1033
+          ./bin/ara1033 demo
+          ./bin/ara1033 proteger exemplo/reserva.json
+          ./bin/ara1033 proteger exemplo/reserva.json --lang pt
+          ./bin/ara1033 proteger exemplo/reserva.json --lang es
+          ./bin/ara1033 grafico /tmp/grafico-1033.svg
+          diff assets/grafico.svg /tmp/grafico-1033.svg
