@@ -1,0 +1,12 @@
+#!/bin/sh
+# Launcher for ARA 1033 — Biodiversity Guardian.
+# Uses the release binary if it exists; otherwise builds and runs with
+# the system cargo. No external crates are downloaded.
+set -eu
+RAIZ=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+BIN="$RAIZ/target/release/ara1033"
+if [ -x "$BIN" ]; then
+  exec "$BIN" "$@"
+fi
+cd "$RAIZ"
+exec cargo run --release --quiet -- "$@"
